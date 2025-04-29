@@ -1,0 +1,137 @@
+﻿@model LinqinCrudOpeation.Models.Registration
+
+@{
+    ViewData["Title"] = "Signup";
+}
+
+
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <div class="signup-container">
+            <h2>Signup</h2>
+            <form asp-action="Signup">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                @* RegistrationId is commented out as per your original *@
+                <div class="form-group">
+                    <label asp-for="Name" class="control-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Address" class="control-label"></label>
+                    <input asp-for="Address" class="form-control" />
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Email" class="control-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Password" class="control-label"></label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="form-group d-flex justify-content-start">
+                    <input type="submit" value="Submit" class="btn btn-primary" />
+                    <a asp-action="Login" asp-controller="Registration" class="btn btn-primary">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f0f2f5;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .signup-container {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+        font-weight: 700;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label.control-label {
+        font-weight: 600;
+        color: #555;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    input.form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1.8px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+        outline: none;
+    }
+
+        input.form-control:focus {
+            border-color: #4a90e2;
+            box-shadow: 0 0 8px rgba(74, 144, 226, 0.3);
+        }
+
+    .text-danger {
+        font-size: 0.875rem;
+        margin-top: 5px;
+    }
+
+    .btn-primary {
+        background-color: #4a90e2;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        color: white;
+        font-weight: 600;
+        margin-right: 10px;
+    }
+
+        .btn-primary:hover {
+            background-color: #357ABD;
+        }
+
+    a.btn-primary {
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+        line-height: normal;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+</style>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

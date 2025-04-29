@@ -1,0 +1,152 @@
+﻿@model LinqinCrudOpeation.Models.Student
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<div class="container">
+    <div class="row mt-5 justify-content-center">
+        <div class="col-md-6 border border-danger rounded p-4 yellow-bg">
+            <h2 class="text-center text-danger">Delete Student</h2>
+
+            <form id="deleteForm" asp-action="Delete" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="StudentId" />
+
+                <div class="form-group">
+                    <label asp-for="FirstName" class="control-label"></label>
+                    <input asp-for="FirstName" class="form-control" readonly />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="LastName" class="control-label"></label>
+                    <input asp-for="LastName" class="form-control" readonly />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Address" class="control-label"></label>
+                    <input asp-for="Address" class="form-control" readonly />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="MobileNo" class="control-label"></label>
+                    <input asp-for="MobileNo" class="form-control" readonly />
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Age" class="control-label"></label>
+                    <input asp-for="Age" class="form-control" readonly />
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    <a asp-action="Index" class="btn btn-secondary btn-sm">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css" />
+
+    <script>
+        document.getElementById('deleteForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'Do you really want to delete this student record?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const form = this;
+                    $.ajax({
+                        type: "POST",
+                        url: form.action,
+                        data: $(form).serialize(),
+                        success: function () {
+                            Swal.fire(
+                                'Deleted!',
+                                'The student record has been successfully deleted.',
+                                'success'
+                            ).then(() => {
+                                window.location.href = "/Student/Index";
+                            });
+                        },
+                        error: function () {
+                            Swal.fire(
+                                'Failed!',
+                                'Something went wrong. Please try again.',
+                                'error'
+                            );
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}
+
+<style>
+    .form-group {
+        background-color: yellow;
+        margin-bottom: 10px;
+        border: 2px solid black;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .yellow-bg {
+        position: relative;
+        background-color: darkred;
+    }
+
+        .yellow-bg::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: inherit;
+            filter: blur(5px);
+            z-index: -1;
+        }
+
+    .control-label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .form-control {
+        background-color: aqua;
+        width: 100%;
+        padding: 10px;
+        border: 2px solid black;
+        border-radius: 20px;
+    }
+
+    .btn {
+        font-size: 12px;
+        border-radius: 25px;
+        padding: 8px 20px;
+        color: white;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+    }
+</style>
